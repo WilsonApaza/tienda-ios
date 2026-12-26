@@ -1,0 +1,21 @@
+
+workflows:
+  tienda-app-ios:
+    name: Tienda App - iOS
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    environment:
+      flutter: 3.32.5
+      xcode: latest
+
+    scripts:
+      - name: Obtener dependencias
+        script: flutter pub get
+
+      - name: Compilar aplicación iOS
+        script: flutter build ios --release --no-codesign
+
+    artifacts:
+      - build/ios/iphoneos/*.app
+      - build/ios/**/*.dSYM
