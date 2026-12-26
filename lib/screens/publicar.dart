@@ -92,14 +92,15 @@ class _PaginaPublicarState extends State<PaginaPublicar> {
             ),
             TextFormField(
               controller: _precio,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               decoration: const InputDecoration(labelText: 'Precio (Bs)'),
               validator: (v) =>
                   _leerPrecio(v) == null ? 'Precio no válido' : null,
             ),
             DropdownButtonFormField<Categoria>(
-              initialValue: _categoria,
+              value: _categoria,
               decoration: const InputDecoration(labelText: 'Categoría'),
               items: [
                 for (final c in Categoria.values)
