@@ -10,19 +10,20 @@ workflows:
       xcode: latest
 
     scripts:
-    - name: Obtener dependencias
-      script: flutter pub get
+      - flutter pub get
 
-    - name: Generar IPA para pruebas
-      script: flutter build ipa --release --no-codesign
+      - flutter build ipa --release --no-codesign
 
-    - name: Verificar archivo IPA
-    script: |
-      echo "Buscando archivos IPA..."
-      ls -lah build/ios/ipa/ || true
-      find build/ios -name "*.ipa" -print
+      - |
+        echo "================================"
+        echo "VERIFICANDO ARCHIVOS IPA"
+        echo "================================"
+        find build/ios -name "*.ipa" -print
+        echo "================================"
+        echo "CONTENIDO DE LA CARPETA IPA"
+        echo "================================"
+        ls -lah build/ios/ipa/ || true
 
-artifacts:
-  - build/ios/ipa/*.ipa
-  - build/ios/iphoneos/*.app
-  - build/ios/**/*.dSYM
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - build/ios/iphoneos/*.app
