@@ -13,9 +13,10 @@ workflows:
       - name: Obtener dependencias
         script: flutter pub get
 
-      - name: Compilar aplicación iOS
-        script: flutter build ios --release --no-codesign
+      - name: Generar IPA para pruebas
+        script: flutter build ipa --release --no-codesign
 
     artifacts:
+      - build/ios/ipa/*.ipa
       - build/ios/iphoneos/*.app
       - build/ios/**/*.dSYM
