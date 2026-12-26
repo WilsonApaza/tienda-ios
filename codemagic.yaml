@@ -10,20 +10,27 @@ workflows:
       xcode: latest
 
     scripts:
-      - flutter pub get
+      - name: Obtener dependencias
+        script: |
+          flutter pub get
 
-      - flutter build ipa --release --no-codesign
+      - name: Compilar aplicación iOS sin firma
+        script: |
+          flutter build ios --release --no-codesign
 
-      - |
-        echo "================================"
-        echo "VERIFICANDO ARCHIVOS IPA"
-        echo "================================"
-        find build/ios -name "*.ipa" -print
-        echo "================================"
-        echo "CONTENIDO DE LA CARPETA IPA"
-        echo "================================"
-        ls -lah build/ios/ipa/ || true
+      - name: Crear archivo IPA
+        script: |
+          mkdir -p build/ios/ipa
+          mkdir -p /tmp/tienda_ipa/Payload
+
+          cp -R build/ios/iphoneos/Runner.app /tmp/tienda_ipa/Payload/
+
+          cd /tmp/tienda_ipa
+
+          zip -r "$CM_BUILD_DIR/build/ios/ipa/tienda_app.ipa" Payload
+
+          echo "IPA GENERADO:"
+          ls -lh "$CM_BUILD_DIR/build/ios/ipa/tienda_app.ipa"
 
     artifacts:
       - build/ios/ipa/*.ipa
-      - build/ios/iphoneos/*.app
